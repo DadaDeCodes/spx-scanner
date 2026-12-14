@@ -9,6 +9,8 @@ No install, no account — open the page and scan.
 เว็บสแกนพัสดุฟรีสำหรับร้านรับส่งพัสดุ ใช้กล้องมือถือสแกนงาน Drop-off /
 Self-Collection ได้เลย ไม่ต้องติดตั้ง ไม่ต้องสมัครบัญชี
 
+I maintain SPX Scanner, a free standalone web app (no install, no account) for small parcel-shop operators in Thailand to scan drop-off and self-collection parcels with a phone camera. The carrier provides no dedicated scanning app for partner shops here, so I built this to help fellow operators and save work time. It validates tracking formats (SPX, SPXTH, J&T, Shopee), flags duplicates and invalid codes, separates SPXTH into its own round, and shares clean lists via WhatsApp.
+
 ## What it does
 
 - Scans parcel barcodes/QR codes in the browser (camera opens only when you tap)
