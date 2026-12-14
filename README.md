@@ -1,0 +1,28 @@
+# SPX Scanner
+
+Free standalone web app for small parcel-shop operators in Thailand to scan
+drop-off (DO) and self-collection (SC) parcels with a phone camera.
+No install, no account — open the page and scan.
+
+**Use it:** https://dadadecodes.github.io/spx-scanner/
+
+เว็บสแกนพัสดุฟรีสำหรับร้านรับส่งพัสดุ ใช้กล้องมือถือสแกนงาน Drop-off /
+Self-Collection ได้เลย ไม่ต้องติดตั้ง ไม่ต้องสมัครบัญชี
+
+## What it does
+
+- Scans parcel barcodes/QR codes in the browser (camera opens only when you tap)
+- Validates carrier tracking-number formats (SPX, SPXTH, J&T, Shopee)
+- Flags duplicates and codes that are not parcel numbers
+- Separates SPXTH parcels into their own round, with a warning
+- Shares clean DO/SC tracking lists via WhatsApp
+- Runs fully in the browser; your settings stay in your phone's local storage
+
+## Why
+
+Built from daily use at a parcel shop in Chiang Rai and shared free so fellow
+operators doing the same job can use it on any phone.
+
+## License
+
+MIT — free to use, copy, modify and share. See [LICENSE](LICENSE).
