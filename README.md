@@ -25,6 +25,23 @@ I maintain SPX Scanner, a free standalone web app (no install, no account) for s
 Built from daily use at a parcel shop in Chiang Rai and shared free so fellow
 operators doing the same job can use it on any phone.
 
+## Why no APK (yet)?
+
+The scanner is still in real-world testing at the shop, and so far the web
+version has turned out to be convenient and lightweight — nothing to
+install, nothing taking up space on the phone, and updates arrive on their
+own. So there is no APK for now.
+
+If you would like an APK version, speak up — open an issue and let me know.
+If enough people want one, it can happen.
+
+ยังไม่ทำเป็น APK เพราะตอนนี้ยังอยู่ในขั้นตอนทดสอบการใช้งานจริงที่หน้าร้าน
+และพบว่าการใช้งานผ่านหน้าเว็บก็สะดวกดี เบาเครื่อง ไม่ต้องติดตั้ง
+ไม่เปลืองพื้นที่มือถือ อัปเดตเองอัตโนมัติ
+
+แต่ถ้าใครต้องการเวอร์ชัน APK ส่งเสียงมาได้เลย เปิด issue บอกกันไว้
+ถ้ามีคนอยากได้มากพอ ก็ทำขึ้นมาได้ครับ
+
 ## License
 
 MIT — free to use, copy, modify and share. See [LICENSE](LICENSE).
