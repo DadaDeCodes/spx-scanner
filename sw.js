@@ -1,7 +1,8 @@
 // SPX Scanner — service worker: cache เฉพาะตัวหน้าเว็บ (app shell) เท่านั้น
 // ข้อมูลชุดสแกนอยู่ใน localStorage ของเบราว์เซอร์ ไม่ผ่าน service worker นี้
+// v6: กดแชร์ข้อความแล้วปิดกล้องอัตโนมัติ + เอาปุ่มโหมด DO/SC บนสุดออก (เลือกประเภทงานตอนแชร์แทน)
 // v5: กรองโค้ดที่ไม่ใช่เลขพัสดุ (เสียงเตือนเฉพาะ + ไม่บันทึกลงรายการ)
-const CACHE = 'spx-scanner-v5';
+const CACHE = 'spx-scanner-v6';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', (e) => {
