@@ -1,5 +1,8 @@
 # Version history
 
+## v7 — 2026-12-19
+- One-time patch-log box: after an update, a short "what's new" message shows once; tapping acknowledge hides it until the next version. First-time users don't see it.
+
 ## v6 — 2026-12-17
 - Tapping "แชร์ข้อความ" (Share) now closes the camera automatically to save battery.
 - Removed the DO / SC mode buttons at the top — the job type is already chosen in the share sheet, so scanning no longer needs a mode up front. SPXTH parcels are still grouped at the end of a DO share.

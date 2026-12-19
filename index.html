@@ -262,6 +262,14 @@
     </div>
   </div>
 
+  <div class="sheet" id="patchSheet" hidden>
+    <div class="win sheet-panel" role="dialog" aria-modal="true" aria-labelledby="patchTitle">
+      <h3 id="patchTitle">มีอะไรใหม่</h3>
+      <div id="patchBody" style="font-size:15px; line-height:1.6; margin-bottom:14px"></div>
+      <button class="wa-save" id="patchAck" type="button">รับทราบ</button>
+    </div>
+  </div>
+
   <footer>ต้นแบบทดสอบกล้องสด — เปิดหน้านี้ใน Chrome บนมือถือโดยตรง<br>เลขที่สแกนเก็บอยู่ในเครื่องนี้เท่านั้น (localStorage)</footer>
 </main>
 
@@ -347,7 +355,7 @@ function render() {
   }
   $('emptyMsg').style.display = items.length ? 'none' : 'block';
 }
-/* รูปแบบเลขพัสดุที่รับ (บรีฟจากบาส 2026-11-26):
+/* รูปแบบเลขพัสดุที่รับ:
    - SPX มาตรฐาน (Shopee + Walk-in): TH + ตัวเลข 11–12 หลัก + ตัวอักษร/ตัวเลขปิดท้าย 1 ตัว
      (เช่น TH2673972263877, TH267397226387S, TH06739702135B) และรูปแบบ SPXTH + โครงเดียวกัน
    - J&T TikTok Shop: JTTH + ตัวเลข 12 หลัก
@@ -560,7 +568,44 @@ document.addEventListener('visibilitychange', async () => {
   }
 });
 
+/* ---------- Patch log: กล่องแจ้งอัปเดต เด้งครั้งเดียวต่อเวอร์ชัน ----------
+   อัปเดตรอบถัดไป: bump APP_VERSION ให้ตรงกับ SW cache ใน sw.js
+   และเปลี่ยนข้อความใน PATCH_NOTES เป็นของรอบนั้น กล่องจะเด้งเองอีกครั้ง */
+const APP_VERSION = 7;
+const PATCH_NOTES = [
+  'กด "แชร์ข้อความ" แล้วกล้องปิดเองอัตโนมัติ ประหยัดแบต',
+  'เอาปุ่ม DO / SC บนสุดออกแล้ว เลือกประเภทงานตอนแชร์แทน',
+  'จากนี้ทุกครั้งที่แอปอัปเดต จะมีกล่องสั้น ๆ แบบนี้บอกว่ามีอะไรใหม่ กดรับทราบแล้วจะไม่เด้งอีกจนกว่าจะอัปเดตครั้งต่อไป'
+];
+const PATCH_KEY = 'spxscan.patchSeen.v1';
+function maybeShowPatchLog() {
+  let seen = 0;
+  try { seen = parseInt(localStorage.getItem(PATCH_KEY) || '0', 10) || 0; } catch (e) {}
+  if (seen >= APP_VERSION) return;
+  // ผู้ใช้ใหม่เพิ่งเปิดครั้งแรก: ไม่ต้องเด้ง บันทึกว่ารับทราบเวอร์ชันนี้ไปเลย
+  let isExistingUser = false;
+  try { isExistingUser = !!(localStorage.getItem(LS_KEY) || localStorage.getItem(WA_KEY)); } catch (e) {}
+  if (!isExistingUser) {
+    try { localStorage.setItem(PATCH_KEY, String(APP_VERSION)); } catch (e) {}
+    return;
+  }
+  $('patchTitle').textContent = 'มีอะไรใหม่ — เวอร์ชัน ' + APP_VERSION;
+  const body = $('patchBody'); body.innerHTML = '';
+  const ul = document.createElement('ul');
+  ul.style.margin = '0'; ul.style.paddingLeft = '20px';
+  PATCH_NOTES.forEach((line) => {
+    const li = document.createElement('li'); li.textContent = line; ul.appendChild(li);
+  });
+  body.appendChild(ul);
+  $('patchSheet').hidden = false;
+}
+$('patchAck').addEventListener('click', () => {
+  try { localStorage.setItem(PATCH_KEY, String(APP_VERSION)); } catch (e) {}
+  $('patchSheet').hidden = true;
+});
+
 render();
+maybeShowPatchLog();
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js').catch(() => {});
 }
